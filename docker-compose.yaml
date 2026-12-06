@@ -1,0 +1,19 @@
+services:
+  notebook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mnb-as-linear-nb
+    ports:
+      - "127.0.0.1:7777:9999"
+    volumes:
+      - ./:/home/jovyan/work
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
+      DOCKER_STACKS_JUPYTER_CMD: "notebook"
+      JUPYTER_TOKEN: "UAMSHLT"
+    command: >
+      start-notebook.py
+      --NotebookApp.port=9999
+      --NotebookApp.ip=0.0.0.0
+      --ServerApp.default_url='/tree/work/LING531_mNB_as_linear.ipynb'
